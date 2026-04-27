@@ -41,7 +41,12 @@
         {% if user.is_authenticated %}
           <li class="nav-item"><span class="navbar-text me-3">Hi, {{ user.username }} | {{ user.role }}</span></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'daily_report' %}">Daily Report</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Logout</a></li>
+          <li class="nav-item">
+            <form method="post" action="{% url 'logout' %}" style="display: inline;">
+              {% csrf_token %}
+              <button type="submit" class="bt-link nav-link" style="padding: 8px; color:rgba(255,255,255,.55);">Logout</button>
+            </form>
+          </li>
         {% else %}
           <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
         {% endif %}
