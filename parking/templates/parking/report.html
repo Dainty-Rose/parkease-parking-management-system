@@ -1,0 +1,52 @@
+{% extends 'parking/base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Daily Report for {{ today|date:"M d, Y" }}</h3>
+  
+  <div class="row mt-4">
+    <div class="col-md-6">
+      <div class="card text-white bg-success mb-3">
+        <div class="card-header">Total Revenue</div>
+        <div class="card-body">
+          <h4 class="card-title">UGX {{ total_revenue }}</h4>
+        </div>
+      </div>
+    <div class="col-md-6">
+      <div class="card text-white bg-info mb-3">
+        <div class="card-header">Vehicles Processed</div>
+        <div class="card-body">
+          <h4 class="card-title">{{ total_vehicles }}</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-3">
+    <div class="card-header">Today's Completed Transactions</div>
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Receipt #</th>
+            <th>Plate</th>
+            <th>Duration</th>
+            <th>Fee</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for record in todays_records %}
+          <tr>
+            <td>{{ record.receipt_number }}</td>
+            <td>{{ record.vehicle.number_plate }}</td>
+            <td>{{ record.departure_time|timeuntil:record.arrival_time }}</td>
+            <td>UGX {{ record.total_fee }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="text-center">No vehicles completed today yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

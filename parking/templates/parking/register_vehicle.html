@@ -1,0 +1,77 @@
+{% extends 'parking/base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Register Vehicle Entry</h2>
+    <form method="post" id="parkingForm">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+        
+        <div class="mb-3">
+            {{ form.driver_name.label_tag }}
+            {{ form.driver_name }}
+            {% if form.driver_name.errors %}<div class="text-danger">{{ form.driver_name.errors }}</div>{% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label>Phone Number:</label>
+            {{ form.phone_number }}
+            {{ form.phone_number.errors }}
+            <small>Format: 0XXXXXXXXX</small>
+        </div>
+
+        <div class="mb-3">
+          <label>NIN:</label>
+            {{ form.nin }}
+            {{ form.nin.errors }}
+            <small>Required for Boda Boda</small>
+        </div>
+
+        <div class="mb-3">
+            {{ form.phone.label_tag }}
+            {{ form.phone }}
+            {% if form.phone.errors %}<div class="text-danger">{{ form.phone.errors }}</div>{% endif %}
+        </div>
+
+        <div class="mb-3">
+            {{ form.number_plate.label_tag }}
+            {{ form.number_plate }}
+            {% if form.number_plate.errors %}<div class="text-danger">{{ form.number_plate.errors }}</div>{% endif %}
+            <small class="text-muted">Paper requires <6 chars: U123A</small>
+        </div>
+
+        <div class="mb-3">
+            {{ form.vehicle_type.label_tag }}
+            {{ form.vehicle_type }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.model.label_tag }}
+            {{ form.model }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.color.label_tag }}
+            {{ form.color }}
+        </div>
+
+        <div class="mb-3" id="ninField" style="display:none;">
+            {{ form.nin.label_tag }}
+            {{ form.nin }}
+            {% if form.nin.errors %}<div class="text-danger">{{ form.nin.errors }}</div>{% endif %}
+            <small class="text-muted">Required for Boda-bodas only</small>
+        </div>
+
+        <button type="submit" class="btn btn-secondary">Register Vehicle</button>
+    </form>
+</div>
+
+<script>
+// Show NIN only for Boda-boda - Paper Section 5.1
+document.getElementById('id_vehicle_type').addEventListener('change', function(){
+    const ninField = document.getElementById('ninField');
+    ninField.style.display = this.value === 'Boda-boda' ? 'block' : 'none';
+});
+</script>
+{% endblock %}
+

@@ -1,0 +1,47 @@
+{% extends 'parking/base.html' %}
+{% block title %}Service Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-4">Car Services Dashboard</h2>
+
+<div class="card mb-4">
+  <div class="card-header bg-warning"><h5>Active Services</h5></div>
+  <div class="card-body">
+    <table class="table">
+      <thead><tr><th>Invoice</th><th>Plate</th><th>Service</th><th>Time In</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for service in active_services %}
+        <tr>
+          <td>{{ service.invoice_number }}</td>
+          <td>{{ service.customer.number_plate }}</td>
+          <td>{{ service.service_type.name }}</td>
+          <td>{{ service.time_in|date:"M d, H:i" }}</td>
+          <td><a href="{% url 'carservice:complete' service.pk %}" class="btn btn-sm btn-success">Complete</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-center">No active services</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header bg-success text-white"><h5>Recently Completed</h5></div>
+  <div class="card-body">
+    <table class="table">
+      <thead><tr><th>Invoice</th><th>Plate</th><th>Service</th><th>Fee</th><th>Receipt</th></tr></thead>
+      <tbody>
+        {% for service in completed_services %}
+        <tr>
+          <td>{{ service.invoice_number }}</td>
+          <td>{{ service.customer.number_plate }}</td>
+          <td>{{ service.service_type.name }}</td>
+          <td>UGX {{ service.total_fee }}</td>
+          <td><a href="{% url 'carservice:invoice' service.pk %}" class="btn btn-sm btn-outline-primary">View</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

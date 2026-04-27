@@ -1,0 +1,26 @@
+{% extends 'parking/base.html' %}
+{% block title %}Invoice {{ service.invoice_number }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow" id="invoice">
+      <div class="card-body">
+        <h3 class="text-center">ParkEase Car Services</h3>
+        <h5 class="text-center mb-4">Invoice: {{ service.invoice_number }}</h5>
+        <hr>
+        <p><strong>Customer:</strong> {{ service.customer.name }}</p>
+        <p><strong>Phone:</strong> {{ service.customer.phone }}</p>
+        <p><strong>Number Plate:</strong> {{ service.customer.number_plate }}</p>
+        <hr>
+        <p><strong>Service:</strong> {{ service.service_type.name }}</p>
+        <p><strong>Attendant:</strong> {{ service.attendant.username }}</p>
+        <p><strong>Time In:</strong> {{ service.time_in }}</p>
+        <p><strong>Time Out:</strong> {{ service.time_out }}</p>
+        {% if service.notes %}<p><strong>Notes:</strong> {{ service.notes }}</p>{% endif %}
+        <hr>
+        <h4 class="text-end">Total: UGX {{ service.total_fee }}</h4>
+      </div>
+    <button onclick="window.print()" class="btn btn-secondary w-100 mt-3">Print Invoice</button>
+  </div>
+</div>
+{% endblock %}
